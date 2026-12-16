@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Management</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Task Management</h1>
+        <p>Create, update, and keep track of your tasks.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="create-heading">
+        <h2 id="create-heading">Create a task</h2>
+        <form id="create-task-form">
+          <label for="task-title">Title</label>
+          <input id="task-title" name="title" type="text" required>
+
+          <label for="task-description">Description <span>(optional)</span></label>
+          <textarea id="task-description" name="description" rows="3"></textarea>
+
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="Low" selected>Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+
+          <button type="submit">Add task</button>
+        </form>
+      </section>
+
+      <section class="task-section" aria-labelledby="tasks-heading">
+        <div class="section-heading">
+          <h2 id="tasks-heading">Tasks</h2>
+          <button id="refresh-tasks" class="button-secondary" type="button">Refresh</button>
+        </div>
+        <p id="status-message" role="status" aria-live="polite"></p>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+
+    <dialog id="edit-dialog" aria-labelledby="edit-heading">
+      <form id="edit-task-form" method="dialog">
+        <h2 id="edit-heading">Edit task</h2>
+        <input id="edit-task-id" name="id" type="hidden">
+
+        <label for="edit-task-title">Title</label>
+        <input id="edit-task-title" name="title" type="text" required>
+
+        <label for="edit-task-description">Description <span>(optional)</span></label>
+        <textarea id="edit-task-description" name="description" rows="4"></textarea>
+
+        <label for="edit-task-priority">Priority</label>
+        <select id="edit-task-priority" name="priority">
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+
+        <div class="form-actions">
+          <button id="cancel-edit" class="button-secondary" type="button">Cancel</button>
+          <button type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
